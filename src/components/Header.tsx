@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X, Globe, Download } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { publicUrl } from '../lib/publicUrl';
 
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -35,7 +36,7 @@ export const Header: React.FC = () => {
           {/* Logo (Left) */}
           <div className="flex justify-start">
             <a href="#" className="flex items-center">
-              <img src={`${import.meta.env.BASE_URL}/gabdev-logo.svg`} alt="Gabriel Nunes Logo" className="h-10 w-auto hover:opacity-80 transition-opacity" />
+              <img src={publicUrl('gabdev-logo.svg')} alt="Gabriel Nunes Logo" className="h-10 w-auto hover:opacity-80 transition-opacity" />
             </a>
           </div>
 
@@ -70,7 +71,15 @@ export const Header: React.FC = () => {
                 <span className={language === 'en' ? 'text-primary' : 'text-text/60'}>EN</span>
              </button>
 
-             {/* Contact Button */}
+             <a
+                href={t.data.profile.resumeUrl}
+                download
+                aria-label={t.hero.buttons.resume}
+                title={t.hero.buttons.resume}
+                className="p-2 border border-white/10 hover:border-white/20 text-text/80 hover:text-white rounded-full transition-all hover:bg-white/5"
+             >
+                <Download size={16} />
+             </a>
              <a 
                 href="#contact" 
                 className="px-5 py-2 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-full transition-all hover:shadow-[0_0_15px_rgba(59,130,246,0.4)]"
@@ -105,6 +114,14 @@ export const Header: React.FC = () => {
                 {link.name}
               </a>
             ))}
+            <a
+              href={t.data.profile.resumeUrl}
+              download
+              className="text-base font-medium text-text/80 hover:text-primary transition-colors"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {t.hero.buttons.resume}
+            </a>
             <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                <button 
                   onClick={toggleLanguage}

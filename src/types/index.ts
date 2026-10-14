@@ -1,15 +1,34 @@
+export interface ProjectChallenge {
+  title: string;
+  text: string;
+}
+
 export interface Project {
   title: string;
+  problem: string;
   description: string;
-  repoUrl: string;
+  repoUrl?: string;
   demoUrl?: string;
   technologies: string[];
+  featured?: boolean;
+  confidential?: boolean;
+  badge?: string;
+  challenges?: ProjectChallenge[];
+  architecture?: string[];
 }
 
 export interface Skill {
   name: string;
-  category?: string; // Optional: Backend, Frontend, Tools
+  category: SkillCategory;
 }
+
+export type SkillCategory =
+  | 'languages'
+  | 'frontend'
+  | 'backend'
+  | 'database'
+  | 'devops'
+  | 'previous';
 
 export interface Education {
   institution: string;
@@ -29,19 +48,22 @@ export interface Experience {
   role: string;
   period: string;
   description: string;
+  highlights?: string[];
 }
 
 export interface SocialLink {
   platform: string;
   url: string;
-  icon?: string; // Icon name from Lucide
+  icon?: string;
 }
 
 export interface Profile {
   name: string;
   role: string;
   summary: string;
-  about: string[]; // Array of paragraphs
+  about: string[];
+  stack: string[];
+  resumeUrl: string;
   location?: string;
   socials: SocialLink[];
 }

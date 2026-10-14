@@ -1,35 +1,46 @@
-import type { Skill } from "../types";
+import type { Skill, SkillCategory } from '../types';
+
+export const skillCategoryOrder: SkillCategory[] = [
+  'languages',
+  'frontend',
+  'backend',
+  'database',
+  'devops',
+  'previous',
+];
 
 export const skills: Skill[] = [
-  // Languages
-  { name: "JavaScript (ES6+)", category: "Language" },
-  { name: "TypeScript", category: "Language" },
-  { name: "Python", category: "Language" },
+  { name: 'TypeScript', category: 'languages' },
+  { name: 'JavaScript (ES6+)', category: 'languages' },
 
-  // Frontend
-  { name: "React.js", category: "Frontend" },
-  { name: "Next.js", category: "Frontend" },
-  { name: "Tailwind CSS", category: "Frontend" },
-  { name: "Vite", category: "Frontend" },
-  { name: "HTML5", category: "Frontend" },
-  { name: "CSS3", category: "Frontend" },
+  { name: 'React', category: 'frontend' },
+  { name: 'Next.js', category: 'frontend' },
+  { name: 'Tailwind CSS', category: 'frontend' },
+  { name: 'shadcn/ui', category: 'frontend' },
+  { name: 'TanStack Form', category: 'frontend' },
+  { name: 'Zod', category: 'frontend' },
+  { name: 'Vite', category: 'frontend' },
 
-  // Backend
-  { name: "Node.js", category: "Backend" },
-  { name: "Express.js", category: "Backend" },
-  { name: "REST APIs", category: "Backend" },
-  { name: "JWT (Authentication)", category: "Backend" },
-  { name: "Prisma", category: "Backend" },
-  { name: "Sequelize", category: "Backend" },
+  { name: 'Node.js', category: 'backend' },
+  { name: 'NestJS', category: 'backend' },
+  { name: 'Express.js', category: 'backend' },
+  { name: 'Prisma', category: 'backend' },
+  { name: 'BullMQ', category: 'backend' },
+  { name: 'Redis', category: 'backend' },
+  { name: 'REST APIs', category: 'backend' },
+  { name: 'JWT / NextAuth', category: 'backend' },
 
-  // Databases
-  { name: "PostgreSQL", category: "Database" },
-  { name: "MongoDB", category: "Database" },
+  { name: 'PostgreSQL', category: 'database' },
 
-  // DevOps, Tools & Methodologies
-  { name: "Git & GitHub", category: "DevOps & Tools" },
-  { name: "Docker", category: "DevOps & Tools" },
-  { name: "Cloud Deployment", category: "DevOps & Tools" },
-  { name: "CI/CD", category: "DevOps & Tools" },
-  { name: "Agile / Scrum", category: "Methodologies" },
+  { name: 'Git & GitHub', category: 'devops' },
+  { name: 'Docker', category: 'devops' },
+  { name: 'Turborepo / monorepo', category: 'devops' },
+  { name: 'GitHub Actions', category: 'devops' },
+  { name: 'Vercel', category: 'devops' },
+  { name: 'Render', category: 'devops' },
+  { name: 'Jest', category: 'devops' },
+
+  { name: 'Python', category: 'previous' },
+  { name: 'MongoDB', category: 'previous' },
+  { name: 'Sequelize', category: 'previous' },
 ];

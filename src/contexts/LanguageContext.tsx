@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
+/* eslint-disable react-refresh/only-export-components -- context module also exports the consumer hook */
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { translations } from '../data/translations';
 import type { Language, TranslationState } from '../data/translations';
 
@@ -13,6 +14,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>('pt');
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en';
+  }, [language]);
 
   const toggleLanguage = () => {
     setLanguage(prev => prev === 'pt' ? 'en' : 'pt');

@@ -1,11 +1,11 @@
 import React from 'react';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail, Download } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const iconMap: Record<string, React.FC<any>> = {
-  Github: Github,
-  Linkedin: Linkedin,
-  Mail: Mail
+const iconMap: Record<string, React.FC<{ size?: number }>> = {
+  Github,
+  Linkedin,
+  Mail,
 };
 
 export const Footer: React.FC = () => {
@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
   const { profile } = t.data;
 
   return (
-    <footer className="bg-surface/50 border-t border-white/5 py-12">
+    <footer id="contact" className="bg-surface/50 border-t border-white/5 py-12">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-center md:text-left">
@@ -22,10 +22,18 @@ export const Footer: React.FC = () => {
               {t.footer.description}
             </p>
           </div>
-          
-          <div className="flex items-center space-x-6">
+
+          <div className="flex items-center gap-6">
+            <a
+              href={profile.resumeUrl}
+              download
+              className="inline-flex items-center gap-2 text-sm font-medium text-text/70 hover:text-primary transition-colors"
+            >
+              <Download size={18} />
+              {t.footer.resume}
+            </a>
             {profile.socials.map((social) => {
-              const Icon = social.icon && iconMap[social.icon] ? iconMap[social.icon] : null;
+              const Icon = social.icon ? iconMap[social.icon] : null;
               return (
                 <a
                   key={social.platform}
@@ -41,7 +49,7 @@ export const Footer: React.FC = () => {
             })}
           </div>
         </div>
-        
+
         <div className="mt-8 pt-8 border-t border-white/5 text-center text-text/40 text-sm">
           <p>© {new Date().getFullYear()} Gabriel Nunes Silva. {t.footer.rights}</p>
         </div>
