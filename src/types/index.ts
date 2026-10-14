@@ -57,11 +57,26 @@ export interface SocialLink {
   icon?: string;
 }
 
+export interface ProfileFact {
+  value: string;
+  label: string;
+}
+
+export interface CurrentRole {
+  heading: string;
+  role: string;
+  company: string;
+  period: string;
+  items: string[];
+}
+
 export interface Profile {
   name: string;
   role: string;
   summary: string;
   about: string[];
+  facts: ProfileFact[];
+  current: CurrentRole;
   stack: string[];
   resumeUrl: string;
   location?: string;
