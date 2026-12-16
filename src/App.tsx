@@ -3,9 +3,6 @@ import { BackgroundLayers } from './components/layout/BackgroundLayers';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { Hero } from './components/sections/hero/Hero';
-import { Services } from './components/sections/services/Services';
-import { Websites } from './components/sections/websites/Websites';
-import { Process } from './components/sections/process/Process';
 import { Projects } from './components/sections/projects/Projects';
 import { Skills } from './components/sections/Skills';
 import { About } from './components/sections/About';
@@ -22,9 +19,6 @@ function App() {
 
         <main className="relative z-10">
           <Hero />
-          <Services />
-          <Websites />
-          <Process />
           <Projects />
           <Skills />
           <About />

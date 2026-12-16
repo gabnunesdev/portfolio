@@ -192,13 +192,6 @@
     animation: var(--animate-shimmer);
   }
 
-  .text-gradient-cyan {
-    background: var(--gradient-cyan);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   /* ---------- Botões ---------- */
   .btn {
     position: relative;

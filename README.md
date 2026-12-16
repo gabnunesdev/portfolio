@@ -41,14 +41,9 @@ Todo o texto vem de `src/data` (PT e EN):
 
 | O quê | Arquivo |
 | --- | --- |
-| Vitrine de sites e landing pages | `src/data/websites.ts` (instruções no topo do arquivo; prints em `public/websites/`) |
-| Serviços e preço "a partir de" | `src/data/services.ts` (`priceFrom`) |
-| Etapas do processo | `src/data/process.ts` |
 | Cases full stack | `src/data/projects.ts` |
-| Perfil, contatos e WhatsApp | `src/data/profile.ts` (`whatsapp`) |
+| Perfil e contatos | `src/data/profile.ts` |
 | Textos das seções | `src/data/translations.ts` |
-
-Enquanto a vitrine tiver menos projetos que `websiteSlots`, o grid é completado com cards de "vaga aberta".
 
 ---
 

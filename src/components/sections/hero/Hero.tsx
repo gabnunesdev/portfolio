@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { StatusBadge } from '../../ui/StatusBadge';
 import { CurrentRoleCard } from './CurrentRoleCard';
@@ -16,8 +16,10 @@ export const Hero: React.FC = () => {
 
       <div className="container-v relative grid items-center gap-16 xl:grid-cols-[1.35fr_1fr]">
         <div>
-          <StatusBadge tone="cyan">{hero.available}</StatusBadge>
-          <p className="eyebrow mt-8">{hero.eyebrow}</p>
+          <StatusBadge tone="cyan">{hero.badge}</StatusBadge>
+          <div className="mt-8">
+            <p className="eyebrow">{hero.eyebrow}</p>
+          </div>
 
           <h1 className="mt-6 text-[clamp(2.6rem,7vw,var(--text-display))] font-medium uppercase leading-[0.95] tracking-tight">
             {hero.titleLines.map((line, index) => (
@@ -33,29 +35,15 @@ export const Hero: React.FC = () => {
           <p className="mt-7 max-w-2xl text-lg leading-8 text-text-soft md:leading-9">{hero.lead}</p>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <a href="#contact" className="btn btn-primary">
+            <a href="#projects" className="btn btn-primary">
               {hero.primary}
               <ArrowUpRight size={16} className="arrow" aria-hidden="true" />
             </a>
-            <a href="#websites" className="btn btn-ghost">
-              <span className="grid h-6 w-6 place-items-center rounded-full border border-white/5 bg-white/5" aria-hidden="true">
-                <Play size={10} className="fill-white/60 text-transparent" />
-              </span>
-              {hero.secondary}
-            </a>
-          </div>
-
-          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-muted">
-            {hero.recruiterPrompt}
-            <a href="#projects" className="inline-flex items-center gap-1.5 text-violet-300 transition-colors hover:text-white">
-              {hero.recruiterLink}
-              <ArrowRight size={14} aria-hidden="true" />
-            </a>
-            <span className="text-text-faint" aria-hidden="true">·</span>
-            <a href={profile.resumeUrl} download className="text-text-soft underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
+            <a href={profile.resumeUrl} download className="btn btn-ghost">
+              <Download size={16} aria-hidden="true" />
               {hero.resume}
             </a>
-          </p>
+          </div>
 
           <HeroStats stats={hero.stats} />
         </div>

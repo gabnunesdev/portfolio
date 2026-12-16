@@ -21,11 +21,11 @@ export const Header: React.FC = () => {
   }, []);
 
   const links = [
-    { label: t.nav.services, href: '#services' },
-    { label: t.nav.websites, href: '#websites' },
     { label: t.nav.projects, href: '#projects' },
+    { label: t.nav.skills, href: '#skills' },
     { label: t.nav.about, href: '#about' },
     { label: t.nav.experience, href: '#experience' },
+    { label: t.nav.education, href: '#education' },
   ];
 
   return (

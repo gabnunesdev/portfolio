@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Download, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { Reveal } from '../ui/Reveal';
 
@@ -10,9 +10,6 @@ export const Contact: React.FC = () => {
   const { contact } = t;
   const { profile } = t.data;
   const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(contact.emailSubject)}`;
-  const whatsappUrl = profile.whatsapp
-    ? `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}`
-    : undefined;
 
   return (
     <section id="contact" className="section-v">
@@ -31,13 +28,7 @@ export const Contact: React.FC = () => {
               <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-text-soft">{contact.text}</p>
 
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                {whatsappUrl && (
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                    <MessageCircle size={16} aria-hidden="true" />
-                    {contact.whatsapp}
-                  </a>
-                )}
-                <a href={mailto} className={`btn ${whatsappUrl ? 'btn-accent' : 'btn-primary'}`}>
+                <a href={mailto} className="btn btn-primary">
                   {contact.email}
                   <ArrowUpRight size={16} className="arrow" aria-hidden="true" />
                 </a>
