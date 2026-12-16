@@ -3,7 +3,7 @@ import { useLanguage } from '../../../contexts/LanguageContext';
 import { Reveal } from '../../ui/Reveal';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { FeaturedCase } from './FeaturedCase';
-import { ProjectCard } from './ProjectCard';
+import { ProjectStage } from './ProjectStage';
 
 export const Projects: React.FC = () => {
   const { t } = useLanguage();
@@ -22,13 +22,9 @@ export const Projects: React.FC = () => {
           </Reveal>
         )}
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {others.map((project, index) => (
-            <Reveal key={project.title} delay={index * 120} className="h-full">
-              <ProjectCard project={project} index={index + 2} labels={t.projects} />
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={120}>
+          <ProjectStage projects={others} labels={t.projects} />
+        </Reveal>
       </div>
     </section>
   );

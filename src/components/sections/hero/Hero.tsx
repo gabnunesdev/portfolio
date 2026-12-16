@@ -16,25 +16,29 @@ export const Hero: React.FC = () => {
 
       <div className="container-v relative grid items-center gap-16 xl:grid-cols-[1.35fr_1fr]">
         <div>
-          <StatusBadge tone="cyan">{hero.badge}</StatusBadge>
-          <div className="mt-8">
+          <div className="anim-soft-in" style={{ animationDelay: '200ms' }}>
+            <StatusBadge tone="cyan">{hero.badge}</StatusBadge>
+          </div>
+          <div className="anim-soft-in mt-8" style={{ animationDelay: '320ms' }}>
             <p className="eyebrow">{hero.eyebrow}</p>
           </div>
 
           <h1 className="mt-6 text-[clamp(2.6rem,7vw,var(--text-display))] font-medium uppercase leading-[0.95] tracking-tight">
             {hero.titleLines.map((line, index) => (
-              <span key={line} className="block animate-line-reveal" style={{ animationDelay: `${index * 180}ms` }}>
+              <span key={line} className="block animate-line-reveal" style={{ animationDelay: `${500 + index * 180}ms` }}>
                 {line}
               </span>
             ))}
-            <span className="block animate-line-reveal" style={{ animationDelay: `${hero.titleLines.length * 180}ms` }}>
+            <span className="block animate-line-reveal" style={{ animationDelay: `${500 + hero.titleLines.length * 180}ms` }}>
               <span className="text-gradient">{hero.titleHighlight}</span>
             </span>
           </h1>
 
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-text-soft md:leading-9">{hero.lead}</p>
+          <p className="anim-soft-in mt-7 max-w-2xl text-lg leading-8 text-text-soft md:leading-9" style={{ animationDelay: '1120ms' }}>
+            {hero.lead}
+          </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="anim-cta-rise mt-10 flex flex-wrap gap-4" style={{ animationDelay: '1320ms' }}>
             <a href="#projects" className="btn btn-primary">
               {hero.primary}
               <ArrowUpRight size={16} className="arrow" aria-hidden="true" />
@@ -45,10 +49,14 @@ export const Hero: React.FC = () => {
             </a>
           </div>
 
-          <HeroStats stats={hero.stats} />
+          <div className="anim-soft-in" style={{ animationDelay: '1500ms' }}>
+            <HeroStats stats={hero.stats} />
+          </div>
         </div>
 
-        <CurrentRoleCard profile={profile} />
+        <div className="anim-cta-rise" style={{ animationDelay: '900ms' }}>
+          <CurrentRoleCard profile={profile} />
+        </div>
       </div>
     </section>
   );

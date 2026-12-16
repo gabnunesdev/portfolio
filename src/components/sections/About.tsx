@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { publicUrl } from '../../lib/publicUrl';
+import { KaraokeText } from '../ui/KaraokeText';
 import { Reveal } from '../ui/Reveal';
 
 export const About: React.FC = () => {
@@ -24,7 +25,10 @@ export const About: React.FC = () => {
 
         <Reveal delay={120}>
           <p className="label-v">{t.about.number}</p>
-          <h2 className="mt-4 text-4xl font-semibold leading-[1.15] tracking-tight md:text-5xl">{t.about.title}</h2>
+          <KaraokeText
+            text={t.about.title}
+            className="mt-4 text-4xl font-black uppercase leading-[0.95] tracking-[-0.055em] md:text-6xl"
+          />
 
           <div className="mt-8 space-y-5 text-lg leading-8 text-text-soft">
             {profile.about.map((paragraph) => (

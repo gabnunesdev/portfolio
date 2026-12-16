@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { StatusBadge } from '../../ui/StatusBadge';
 import { TagList } from '../../ui/TagList';
+import { ChallengeCards } from './ChallengeCards';
 import { ProjectActions } from './ProjectActions';
 import type { Project } from '../../../types';
 import type { TranslationState } from '../../../data/translations';
@@ -32,7 +33,7 @@ export const FeaturedCase: React.FC<FeaturedCaseProps> = ({ project, labels }) =
         <ProjectActions project={project} labels={labels} />
       </div>
 
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5 lg:pt-14">
         {project.architecture && (
           <div className="rounded-3xl border border-white/5 bg-black/40 p-6">
             <p className="micro-v">{labels.architecture}</p>
@@ -46,18 +47,11 @@ export const FeaturedCase: React.FC<FeaturedCaseProps> = ({ project, labels }) =
             </ol>
           </div>
         )}
-
-        {project.challenges && project.challenges.length > 0 && (
-          <p className="micro-v mt-2">{labels.challenges}</p>
-        )}
-        {project.challenges?.map((challenge, index) => (
-          <div key={challenge.title} className="rounded-3xl border border-white/5 bg-white/[0.03] p-6">
-            <p className="label-v">0{index + 1}</p>
-            <h4 className="mt-2 font-semibold tracking-tight">{challenge.title}</h4>
-            <p className="mt-2 text-sm leading-7 text-text-muted">{challenge.text}</p>
-          </div>
-        ))}
       </div>
     </div>
+
+    {project.challenges && project.challenges.length > 0 && (
+      <ChallengeCards title={labels.challenges} challenges={project.challenges} />
+    )}
   </article>
 );

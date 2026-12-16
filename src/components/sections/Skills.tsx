@@ -4,6 +4,7 @@ import { skillCategoryOrder, skills } from '../../data/skills';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TagList } from '../ui/TagList';
+import { StackCube } from './skills/StackCube';
 
 export const Skills: React.FC = () => {
   const { t } = useLanguage();
@@ -16,7 +17,12 @@ export const Skills: React.FC = () => {
   return (
     <section id="skills" className="section-v">
       <div className="container-v">
-        <SectionHeader number={t.skills.number} title={t.skills.title} description={t.skills.description} />
+        <SectionHeader
+          number={t.skills.number}
+          title={t.skills.title}
+          description={t.skills.description}
+          aside={<StackCube faces={t.skills.cube} />}
+        />
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {groups.map(({ category, items }, index) => (

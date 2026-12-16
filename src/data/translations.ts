@@ -2,7 +2,7 @@ import { profileData } from './profile';
 import { projectsData } from './projects';
 import { experienceData } from './experience';
 import { educationData, certificationsData } from './education';
-import type { HeroStat, SkillCategory } from '../types';
+import type { HeroStat, SkillCategory, StackFace } from '../types';
 
 export const translations = {
   pt: {
@@ -50,6 +50,12 @@ export const translations = {
       number: '02 — Stack',
       title: 'Ferramentas do dia a dia.',
       description: 'TypeScript de ponta a ponta, com o que há de mais estável no ecossistema.',
+      cube: [
+        { title: 'Frontend', text: 'Interfaces rápidas, acessíveis e componentizadas.', tags: ['Next.js', 'React'] },
+        { title: 'Backend', text: 'APIs, filas e integrações que não travam o request.', tags: ['NestJS', 'BullMQ'] },
+        { title: 'Dados', text: 'Modelagem relacional e consultas eficientes.', tags: ['PostgreSQL', 'Prisma'] },
+        { title: 'Qualidade', text: 'Testes de integração e deploy contínuo.', tags: ['Testes', 'CI'] },
+      ] satisfies StackFace[],
       categories: {
         languages: 'Linguagens',
         frontend: 'Frontend',
@@ -139,6 +145,12 @@ export const translations = {
       number: '02 — Stack',
       title: 'Everyday tools.',
       description: 'TypeScript end to end, with the most stable tools in the ecosystem.',
+      cube: [
+        { title: 'Frontend', text: 'Fast, accessible, component-driven interfaces.', tags: ['Next.js', 'React'] },
+        { title: 'Backend', text: 'APIs, queues, and integrations that never block a request.', tags: ['NestJS', 'BullMQ'] },
+        { title: 'Data', text: 'Relational modeling and efficient queries.', tags: ['PostgreSQL', 'Prisma'] },
+        { title: 'Quality', text: 'Integration tests and continuous deploy.', tags: ['Tests', 'CI'] },
+      ] satisfies StackFace[],
       categories: {
         languages: 'Languages',
         frontend: 'Frontend',

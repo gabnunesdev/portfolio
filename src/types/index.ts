@@ -88,3 +88,9 @@ export interface HeroStat {
   value: string;
   label: string;
 }
+
+export interface StackFace {
+  title: string;
+  text: string;
+  tags: string[];
+}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { FloatingMark } from '../ui/FloatingMark';
 import { Reveal } from '../ui/Reveal';
 
 const socialIcons: Record<string, React.FC<{ size?: number }>> = { Github, Linkedin, Mail };
@@ -20,6 +21,7 @@ export const Contact: React.FC = () => {
             <div className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-cyan-400/10 blur-[100px]" />
 
             <div className="relative mx-auto max-w-3xl">
+              <FloatingMark />
               <p className="eyebrow">{contact.eyebrow}</p>
               <h2 className="mt-6 text-[clamp(2.4rem,6vw,4.5rem)] font-medium uppercase leading-[0.95] tracking-tight">
                 {contact.titleLines[0]}
@@ -28,10 +30,12 @@ export const Contact: React.FC = () => {
               <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-text-soft">{contact.text}</p>
 
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <a href={mailto} className="btn btn-primary">
-                  {contact.email}
-                  <ArrowUpRight size={16} className="arrow" aria-hidden="true" />
-                </a>
+                <span className="glow-halo relative inline-flex rounded-full">
+                  <a href={mailto} className="btn btn-primary relative">
+                    {contact.email}
+                    <ArrowUpRight size={16} className="arrow" aria-hidden="true" />
+                  </a>
+                </span>
                 <a href={profile.resumeUrl} download className="btn btn-ghost">
                   <Download size={16} aria-hidden="true" />
                   {contact.resume}
