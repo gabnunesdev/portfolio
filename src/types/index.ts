@@ -80,5 +80,17 @@ export interface Profile {
   stack: string[];
   resumeUrl: string;
   location?: string;
+  email: string;
   socials: SocialLink[];
+}
+
+export interface HeroStat {
+  value: string;
+  label: string;
+}
+
+export interface StackFace {
+  title: string;
+  text: string;
+  tags: string[];
 }

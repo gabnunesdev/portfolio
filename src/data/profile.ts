@@ -7,6 +7,7 @@ interface ProfileData {
 }
 
 const resumeUrl = publicUrl('curriculo-gabriel-nunes.pdf');
+const email = 'gabrielnunesdev@outlook.com';
 
 const commonSocials = [
   {
@@ -21,7 +22,7 @@ const commonSocials = [
   },
   {
     platform: 'Email',
-    url: 'mailto:gabrielnunesdev@outlook.com',
+    url: `mailto:${email}`,
     icon: 'Mail',
   },
 ];
@@ -57,6 +58,7 @@ export const profileData: ProfileData = {
     stack: ['TypeScript', 'Next.js', 'NestJS', 'PostgreSQL'],
     resumeUrl,
     location: 'Caruaru, PE',
+    email,
     socials: commonSocials,
   },
   en: {
@@ -89,6 +91,7 @@ export const profileData: ProfileData = {
     stack: ['TypeScript', 'Next.js', 'NestJS', 'PostgreSQL'],
     resumeUrl,
     location: 'Caruaru, PE, Brazil',
+    email,
     socials: commonSocials,
   },
 };

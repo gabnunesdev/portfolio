@@ -1,27 +1,32 @@
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Skills } from './components/Skills';
-import { Projects } from './components/Projects';
-import { Education } from './components/Education';
-import { Experience } from './components/Experience';
-import { Footer } from './components/Footer';
-
 import { LanguageProvider } from './contexts/LanguageContext';
+import { BackgroundLayers } from './components/layout/BackgroundLayers';
+import { Header } from './components/layout/Header';
+import { Footer } from './components/layout/Footer';
+import { Hero } from './components/sections/hero/Hero';
+import { TechMarquee } from './components/sections/TechMarquee';
+import { Projects } from './components/sections/projects/Projects';
+import { Skills } from './components/sections/Skills';
+import { About } from './components/sections/About';
+import { Experience } from './components/sections/Experience';
+import { Education } from './components/sections/Education';
+import { Contact } from './components/sections/Contact';
 
 function App() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-background text-text font-sans selection:bg-primary/30">
+      <div className="relative min-h-screen overflow-x-clip">
+        <BackgroundLayers />
         <Header />
-        
-        <main>
+
+        <main className="relative z-10">
           <Hero />
-          <About />
-          <Skills />
+          <TechMarquee />
           <Projects />
-          <Education />
+          <Skills />
+          <About />
           <Experience />
+          <Education />
+          <Contact />
         </main>
 
         <Footer />
