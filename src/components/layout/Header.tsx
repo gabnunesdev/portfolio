@@ -37,7 +37,7 @@ export const Header: React.FC = () => {
       <div className="container-v flex h-20 items-center justify-between gap-6">
         <Logo name={profile.name.split(' ').slice(0, 2).join(' ')} tagline={profile.role} />
 
-        <nav className="glass hidden items-center gap-1 rounded-full px-3 py-2 lg:flex" aria-label="Principal">
+        <nav className="glass hidden items-center gap-1 rounded-full px-3 py-2 xl:flex" aria-label="Principal">
           {links.map((link) => (
             <a
               key={link.href}
@@ -50,7 +50,7 @@ export const Header: React.FC = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <LanguageToggle />
           <a href={profile.resumeUrl} download aria-label={t.hero.resume} title={t.hero.resume} className="glass grid h-10 w-10 place-items-center rounded-full text-text-soft transition-colors hover:text-white">
             <Download size={16} aria-hidden="true" />
@@ -63,7 +63,7 @@ export const Header: React.FC = () => {
 
         <button
           type="button"
-          className="glass grid h-11 w-11 place-items-center rounded-full lg:hidden"
+          className="glass grid h-11 w-11 place-items-center rounded-full xl:hidden"
           aria-expanded={isMenuOpen}
           aria-controls={MENU_ID}
           aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.menu}

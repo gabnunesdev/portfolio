@@ -17,7 +17,7 @@ interface MobileMenuProps {
 }
 
 export const MobileMenu: React.FC<MobileMenuProps> = ({ id, links, ctaLabel, resumeLabel, resumeUrl, onNavigate }) => (
-  <div id={id} className="border-t border-white/5 bg-black/90 backdrop-blur-xl lg:hidden">
+  <div id={id} className="border-t border-white/5 bg-black/90 backdrop-blur-xl xl:hidden">
     <nav className="container-v flex flex-col gap-1 py-6">
       {links.map((link) => (
         <a

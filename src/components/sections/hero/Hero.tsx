@@ -1,18 +1,21 @@
 import React from 'react';
 import { ArrowUpRight, Download } from 'lucide-react';
 import { useLanguage } from '../../../contexts/LanguageContext';
+import { useScrollFade } from '../../../hooks/useScrollFade';
 import { StatusBadge } from '../../ui/StatusBadge';
 import { CurrentRoleCard } from './CurrentRoleCard';
 import { HeroStats } from './HeroStats';
+import { HeroVideo } from './HeroVideo';
 
 export const Hero: React.FC = () => {
   const { t } = useLanguage();
   const { hero } = t;
   const { profile } = t.data;
+  const sectionRef = useScrollFade<HTMLElement>();
 
   return (
-    <section id="top" className="relative pb-20 pt-36 md:pb-28 md:pt-44">
-      <div className="pointer-events-none absolute right-[-10%] top-0 h-full w-3/5 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.12)_0%,transparent_46%)]" />
+    <section ref={sectionRef} id="top" className="relative overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44">
+      <HeroVideo />
 
       <div className="container-v relative grid items-center gap-16 xl:grid-cols-[1.35fr_1fr]">
         <div>
@@ -54,7 +57,7 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        <div className="anim-cta-rise" style={{ animationDelay: '900ms' }}>
+        <div className="anim-cta-rise xl:self-end" style={{ animationDelay: '900ms' }}>
           <CurrentRoleCard profile={profile} />
         </div>
       </div>
