@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { publicUrl } from '../../../lib/publicUrl';
 
-const motionQuery = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
+const motionQuery = '(prefers-reduced-motion: no-preference)';
 
 /**
  * Cubo de vidro em loop atrás do hero. O fundo preto do vídeo some com
  * `mix-blend-mode: screen`; o zoom/parallax/fade no scroll vem de `--scroll`.
- * No celular e com movimento reduzido, mostra só o pôster.
+ * Com movimento reduzido, mostra só o pôster.
  */
 export const HeroVideo: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
