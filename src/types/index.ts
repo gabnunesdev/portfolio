@@ -80,5 +80,54 @@ export interface Profile {
   stack: string[];
   resumeUrl: string;
   location?: string;
+  email: string;
+  /** Número no formato internacional, só dígitos (ex.: '5581999999999'). Vazio esconde o botão. */
+  whatsapp?: string;
   socials: SocialLink[];
+}
+
+export type WebsiteCategory = 'landing' | 'institutional' | 'ecommerce' | 'webapp';
+
+export interface WebsiteResult {
+  value: string;
+  label: string;
+}
+
+/**
+ * Projeto da vitrine "Sites & Landing Pages".
+ * `image` é um caminho dentro de /public (ex.: 'websites/cliente-x.webp').
+ */
+export interface WebsiteProject {
+  title: string;
+  client: string;
+  category: WebsiteCategory;
+  description: string;
+  image?: string;
+  url?: string;
+  year?: string;
+  results?: WebsiteResult[];
+  technologies: string[];
+}
+
+export interface Service {
+  id: string;
+  icon: 'landing' | 'institutional' | 'system';
+  title: string;
+  description: string;
+  idealFor: string;
+  deliverables: string[];
+  /** Opcional. Ex.: 'R$ 3.000'. Quando vazio, o card mostra "sob consulta". */
+  priceFrom?: string;
+  highlight?: boolean;
+}
+
+export interface ProcessStep {
+  title: string;
+  description: string;
+  duration: string;
+}
+
+export interface HeroStat {
+  value: string;
+  label: string;
 }

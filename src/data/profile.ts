@@ -7,6 +7,9 @@ interface ProfileData {
 }
 
 const resumeUrl = publicUrl('curriculo-gabriel-nunes.pdf');
+const email = 'gabrielnunesdev@outlook.com';
+// Preencha com DDI + DDD + número (só dígitos) para ativar o botão de WhatsApp.
+const whatsapp = '';
 
 const commonSocials = [
   {
@@ -21,7 +24,7 @@ const commonSocials = [
   },
   {
     platform: 'Email',
-    url: 'mailto:gabrielnunesdev@outlook.com',
+    url: `mailto:${email}`,
     icon: 'Mail',
   },
 ];
@@ -57,6 +60,8 @@ export const profileData: ProfileData = {
     stack: ['TypeScript', 'Next.js', 'NestJS', 'PostgreSQL'],
     resumeUrl,
     location: 'Caruaru, PE',
+    email,
+    whatsapp,
     socials: commonSocials,
   },
   en: {
@@ -89,6 +94,8 @@ export const profileData: ProfileData = {
     stack: ['TypeScript', 'Next.js', 'NestJS', 'PostgreSQL'],
     resumeUrl,
     location: 'Caruaru, PE, Brazil',
+    email,
+    whatsapp,
     socials: commonSocials,
   },
 };
